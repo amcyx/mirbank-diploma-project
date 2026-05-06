@@ -1,0 +1,377 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мирбанк — Панель управления</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="logo" href="index.html">
+          <span class="logo-icon">M</span>
+          <span class="logo-text">Мирбанк</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" data-nav="dashboard" href="index.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M8 14h3V8H8zM13 16h3V8h-3z" />
+            </svg>
+            Панель управления
+          </a>
+          <a class="sidebar-link" data-nav="clients" href="clients.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M16 19a4 4 0 0 0-8 0" />
+              <circle cx="12" cy="9" r="4" />
+            </svg>
+            Клиенты
+          </a>
+          <a
+            class="sidebar-link"
+            data-nav="applications"
+            href="applications.html"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            Заявки
+          </a>
+          <a class="sidebar-link" data-nav="integrations" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 2v6M12 16v6M2 12h6M16 12h6" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            Интеграции
+          </a>
+          <a class="sidebar-link" data-nav="reports" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 20V9M10 20V4M16 20v-7M22 20v-4" />
+            </svg>
+            Отчёты
+          </a>
+          <a class="sidebar-link" data-nav="settings" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+              <path
+                d="m19.4 15-.9 1.6 1 1.7-1.7 1.7-1.7-1-1.6.9-.5 1.9h-2l-.5-1.9-1.6-.9-1.7 1-1.7-1.7 1-1.7-.9-1.6-1.9-.5v-2l1.9-.5.9-1.6-1-1.7L6.4 4l1.7 1 1.6-.9.5-1.9h2l.5 1.9 1.6.9 1.7-1 1.7 1.7-1 1.7.9 1.6 1.9.5v2Z"
+              />
+            </svg>
+            Настройки
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom sidebar-user-card">
+          <div class="avatar" id="sidebar-user-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="sidebar-user-name">Администратор</span>
+            <span class="user-role" id="sidebar-user-role">admin</span>
+          </div>
+          <button
+            class="btn btn-secondary sidebar-logout-btn"
+            type="button"
+            onclick="logout()"
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="topbar-right">
+            <label class="search" aria-label="Поиск">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" placeholder="Поиск..." />
+            </label>
+
+            <button class="icon-button" aria-label="Уведомления">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0v5l1.5 2.5H4.5L6 13V8Z" />
+                <path d="M10 18a2 2 0 0 0 4 0" />
+              </svg>
+            </button>
+
+            <button class="icon-button" aria-label="Настройки">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <path
+                  d="m19.4 15-.9 1.6 1 1.7-1.7 1.7-1.7-1-1.6.9-.5 1.9h-2l-.5-1.9-1.6-.9-1.7 1-1.7-1.7 1-1.7-.9-1.6-1.9-.5v-2l1.9-.5.9-1.6-1-1.7L6.4 4l1.7 1 1.6-.9.5-1.9h2l.5 1.9 1.6.9 1.7-1 1.7 1.7-1 1.7.9 1.6 1.9.5v2Z"
+                />
+              </svg>
+            </button>
+
+            <div class="profile-chip">
+              <div class="avatar sm" id="topbar-user-avatar">A</div>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Панель управления</h1>
+              <p class="page-subtitle">
+                Общий обзор системы и операционных показателей.
+              </p>
+            </div>
+          </div>
+
+          <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <h2>Добро пожаловать в Мирбанк</h2>
+              <p>Управляйте системой в одном месте</p>
+              <a class="btn btn-primary" href="applications.html">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Открыть заявки
+              </a>
+            </div>
+          </section>
+
+          <section class="metrics-grid">
+            <article class="card metric-card">
+              <p class="metric-title">Новые заявки</p>
+              <div class="metric-row">
+                <h3 class="metric-value" id="dashboard-applications-count">
+                  0
+                </h3>
+                <span class="badge badge-success">всего</span>
+              </div>
+            </article>
+
+            <article class="card metric-card">
+              <p class="metric-title">Активные клиенты</p>
+              <div class="metric-row">
+                <h3 class="metric-value" id="dashboard-active-clients-count">
+                  0
+                </h3>
+                <span class="badge badge-info">в системе</span>
+              </div>
+            </article>
+
+            <article class="card metric-card">
+              <p class="metric-title">Доход</p>
+              <div class="metric-row">
+                <h3 class="metric-value" id="dashboard-income">0 ₽</h3>
+              </div>
+            </article>
+
+            <article class="card metric-card">
+              <p class="metric-title">Ошибки системы</p>
+              <div class="metric-row">
+                <h3 class="metric-value error" id="dashboard-errors-count">
+                  0
+                </h3>
+                <span class="badge badge-error">отклонено</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="stack">
+              <article class="card chart-card">
+                <div class="card-header">
+                  <h2 class="card-title">Динамика заявок</h2>
+                </div>
+                <div class="card-body">
+                  <svg
+                    class="chart-svg"
+                    viewBox="0 0 900 280"
+                    role="img"
+                    aria-label="График динамики заявок"
+                  >
+                    <defs>
+                      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#2563EB" />
+                        <stop offset="100%" stop-color="#60A5FA" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="900" height="280" fill="#ffffff" />
+                    <g stroke="#e2e8f0" stroke-dasharray="4 6">
+                      <line x1="40" y1="50" x2="870" y2="50" />
+                      <line x1="40" y1="95" x2="870" y2="95" />
+                      <line x1="40" y1="140" x2="870" y2="140" />
+                      <line x1="40" y1="185" x2="870" y2="185" />
+                      <line x1="40" y1="230" x2="870" y2="230" />
+                    </g>
+                    <g fill="#bfdbfe">
+                      <rect x="58" y="178" width="36" height="52" rx="4" />
+                      <rect x="126" y="160" width="36" height="70" rx="4" />
+                      <rect x="194" y="152" width="36" height="78" rx="4" />
+                      <rect x="262" y="128" width="36" height="102" rx="4" />
+                      <rect x="330" y="142" width="36" height="88" rx="4" />
+                      <rect x="398" y="116" width="36" height="114" rx="4" />
+                      <rect x="466" y="104" width="36" height="126" rx="4" />
+                      <rect x="534" y="126" width="36" height="104" rx="4" />
+                      <rect x="602" y="98" width="36" height="132" rx="4" />
+                      <rect x="670" y="88" width="36" height="142" rx="4" />
+                      <rect x="738" y="72" width="36" height="158" rx="4" />
+                      <rect x="806" y="62" width="36" height="168" rx="4" />
+                    </g>
+                    <path
+                      d="M58 196 C 95 168, 130 145, 160 146 C 196 148, 232 176, 262 172 C 298 166, 336 136, 366 124 C 404 108, 438 110, 466 126 C 500 145, 534 162, 568 155 C 604 147, 638 118, 670 108 C 706 96, 740 102, 774 120 C 806 136, 830 150, 842 156"
+                      fill="none"
+                      stroke="#93c5fd"
+                      stroke-width="4"
+                    />
+                    <path
+                      d="M58 210 C 95 194, 130 132, 160 122 C 196 108, 232 125, 262 148 C 298 175, 336 194, 366 188 C 404 178, 438 150, 466 126 C 500 98, 534 88, 568 102 C 604 118, 638 142, 670 148 C 706 154, 740 150, 774 140 C 806 130, 830 120, 842 114"
+                      fill="none"
+                      stroke="url(#lineGrad)"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <div class="months">
+                    <span>Янв</span><span>Фев</span><span>Мар</span
+                    ><span>Апр</span><span>Май</span><span>Июн</span
+                    ><span>Июл</span><span>Авг</span><span>Сен</span
+                    ><span>Окт</span><span>Ноя</span><span>Дек</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Последние заявки</h2>
+                </div>
+                <div class="table-wrap">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Клиент</th>
+                        <th>Услуга</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                        <th>Действия</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-latest-applications"></tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <div class="stack">
+              <article class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Статус интеграций</h2>
+                </div>
+                <div class="card-body">
+                  <ul class="integration-list">
+                    <li class="integration-item">
+                      <span class="status-icon success">✓</span>
+                      <span class="integration-title grow">API банка</span>
+                      <span class="badge badge-success">Работает</span>
+                    </li>
+                    <li class="integration-item">
+                      <span class="status-icon info">↗</span>
+                      <span class="integration-title grow">CRM</span>
+                      <span class="badge badge-info">Подключено</span>
+                    </li>
+                    <li class="integration-item">
+                      <span class="status-icon warning">i</span>
+                      <span class="integration-title grow">Платёжный шлюз</span>
+                      <span class="badge badge-warning">Проверка</span>
+                    </li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Уведомления</h2>
+                </div>
+                <div class="card-body">
+                  <ul
+                    class="notifications-list"
+                    id="dashboard-notifications"
+                  ></ul>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

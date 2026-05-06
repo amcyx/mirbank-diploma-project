@@ -1,0 +1,276 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мирбанк — Клиенты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="clients">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="logo" href="index.html">
+          <span class="logo-icon">M</span>
+          <span class="logo-text">Мирбанк</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" data-nav="dashboard" href="index.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M8 14h3V8H8zM13 16h3V8h-3z" />
+            </svg>
+            Панель управления
+          </a>
+
+          <a class="sidebar-link" data-nav="clients" href="clients.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M16 19a4 4 0 0 0-8 0" />
+              <circle cx="12" cy="9" r="4" />
+            </svg>
+            Клиенты
+          </a>
+
+          <a
+            class="sidebar-link"
+            data-nav="applications"
+            href="applications.html"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            Заявки
+          </a>
+
+          <a class="sidebar-link" data-nav="integrations" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 2v6M12 16v6M2 12h6M16 12h6" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+            Интеграции
+          </a>
+
+          <a class="sidebar-link" data-nav="reports" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 20V9M10 20V4M16 20v-7M22 20v-4" />
+            </svg>
+            Отчёты
+          </a>
+
+          <a class="sidebar-link" data-nav="settings" href="#">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+              <path
+                d="m19.4 15-.9 1.6 1 1.7-1.7 1.7-1.7-1-1.6.9-.5 1.9h-2l-.5-1.9-1.6-.9-1.7 1-1.7-1.7 1-1.7-.9-1.6-1.9-.5v-2l1.9-.5.9-1.6-1-1.7L6.4 4l1.7 1 1.6-.9.5-1.9h2l.5 1.9 1.6.9 1.7-1 1.7 1.7-1 1.7.9 1.6 1.9.5v2Z"
+              />
+            </svg>
+            Настройки
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom sidebar-user-card">
+          <div class="avatar" id="sidebar-user-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="sidebar-user-name">Администратор</span>
+            <span class="user-role" id="sidebar-user-role">admin</span>
+          </div>
+          <button
+            class="btn btn-secondary sidebar-logout-btn"
+            type="button"
+            onclick="logout()"
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="topbar-right">
+            <label class="search" aria-label="Поиск">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" placeholder="Поиск..." />
+            </label>
+
+            <button class="icon-button" aria-label="Уведомления">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M6 8a6 6 0 0 1 12 0v5l1.5 2.5H4.5L6 13V8Z" />
+                <path d="M10 18a2 2 0 0 0 4 0" />
+              </svg>
+            </button>
+
+            <button class="icon-button" aria-label="Настройки">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <path
+                  d="m19.4 15-.9 1.6 1 1.7-1.7 1.7-1.7-1-1.6.9-.5 1.9h-2l-.5-1.9-1.6-.9-1.7 1-1.7-1.7 1-1.7-.9-1.6-1.9-.5v-2l1.9-.5.9-1.6-1-1.7L6.4 4l1.7 1 1.6-.9.5-1.9h2l.5 1.9 1.6.9 1.7-1 1.7 1.7-1 1.7.9 1.6 1.9.5v2Z"
+                />
+              </svg>
+            </button>
+
+            <div class="profile-chip">
+              <div class="avatar sm" id="topbar-user-avatar">A</div>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Клиенты</h1>
+              <p class="page-subtitle">
+                Управление клиентской базой и статусами обслуживания.
+              </p>
+            </div>
+
+            <button class="btn btn-primary" type="button">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Добавить клиента
+            </button>
+          </div>
+
+          <section class="card form-panel">
+            <form class="filters">
+              <div class="field">
+                <label class="label" for="client-search">Поиск клиента</label>
+                <input
+                  class="input"
+                  id="client-search"
+                  type="search"
+                  placeholder="Поиск клиента..."
+                />
+              </div>
+
+              <div class="field">
+                <label class="label" for="client-status">Статус</label>
+                <select class="select" id="client-status">
+                  <option>Все</option>
+                  <option>Активен</option>
+                  <option>Неактивен</option>
+                  <option>Заблокирован</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="label" for="client-type">Тип</label>
+                <select class="select" id="client-type">
+                  <option>Все</option>
+                  <option>Компания</option>
+                  <option>Физ. лицо</option>
+                </select>
+              </div>
+
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-reset-filters
+              >
+                Сбросить
+              </button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Имя</th>
+                    <th>Тип</th>
+                    <th>Эл. почта</th>
+                    <th>Статус</th>
+                    <th>Дата регистрации</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-table"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination">
+              <div class="pagination-group"></div>
+              <div class="pagination-group"></div>
+              <div class="pagination-group"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

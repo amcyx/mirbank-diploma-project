@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход — Мирбанк</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="login-page">
+      <div class="login-card">
+        <h1 class="login-title">Вход в систему</h1>
+        <form id="login-form" class="login-form">
+          <input
+            class="input"
+            id="login"
+            type="text"
+            placeholder="Логин"
+            required
+          />
+          <input
+            class="input"
+            id="password"
+            type="password"
+            placeholder="Пароль"
+            required
+          />
+          <button class="btn btn-primary login-btn" type="submit">Войти</button>
+          <p id="login-error" class="login-error"></p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const errorEl = document.getElementById("login-error");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        errorEl.textContent = "";
+
+        const login = document.getElementById("login").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        try {
+          const response = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ login, password }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            errorEl.textContent = data.message || "Ошибка входа";
+            return;
+          }
+
+          localStorage.setItem("mirbank_user", JSON.stringify(data));
+          window.location.href = "index.html";
+        } catch (error) {
+          errorEl.textContent = "Не удалось подключиться к серверу";
+        }
+      });
+    </script>
+  </body>
+</html>

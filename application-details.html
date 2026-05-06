@@ -1,0 +1,246 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мирбанк — Детали заявки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-page="application-details">
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="logo" href="index.html">
+          <span class="logo-icon">M</span>
+          <span class="logo-text">Мирбанк</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-link" data-nav="dashboard" href="index.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="4" />
+              <path d="M8 14h3V8H8zM13 16h3V8h-3z" />
+            </svg>
+            Панель управления
+          </a>
+          <a class="sidebar-link" data-nav="clients" href="clients.html">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M16 19a4 4 0 0 0-8 0" />
+              <circle cx="12" cy="9" r="4" />
+            </svg>
+            Клиенты
+          </a>
+          <a
+            class="sidebar-link"
+            data-nav="applications"
+            href="applications.html"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <rect x="5" y="3" width="14" height="18" rx="2" />
+              <path d="M9 8h6M9 12h6M9 16h4" />
+            </svg>
+            Заявки
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom sidebar-user-card">
+          <div class="avatar" id="sidebar-user-avatar">A</div>
+          <div class="user-meta">
+            <span class="user-name" id="sidebar-user-name">Администратор</span>
+            <span class="user-role" id="sidebar-user-role">admin</span>
+          </div>
+          <button
+            class="btn btn-secondary sidebar-logout-btn"
+            type="button"
+            onclick="logout()"
+          >
+            Выйти
+          </button>
+        </div>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <div class="topbar-right">
+            <label class="search" aria-label="Поиск">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input type="search" placeholder="Поиск..." />
+            </label>
+            <div class="profile-chip">
+              <div class="avatar sm" id="topbar-user-avatar">A</div>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <nav class="breadcrumbs" aria-label="Навигация">
+            <a href="index.html">Панель управления</a>
+            <span>/</span>
+            <a href="applications.html">Заявки</a>
+            <span>/</span>
+            <span class="current" id="details-breadcrumb">Загрузка...</span>
+          </nav>
+
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="details-title">Загрузка заявки...</h1>
+              <p class="page-subtitle" id="details-subtitle">
+                Подождите, данные загружаются.
+              </p>
+            </div>
+            <div class="action-group">
+              <button class="btn btn-secondary" type="button">
+                Редактировать
+              </button>
+              <button
+                class="btn btn-success"
+                type="button"
+                id="approve-application-btn"
+              >
+                Одобрить
+              </button>
+              <button
+                class="btn btn-danger"
+                type="button"
+                id="reject-application-btn"
+              >
+                Отклонить
+              </button>
+            </div>
+          </div>
+
+          <section class="details-layout">
+            <div class="stack">
+              <article class="card info-card">
+                <h3>Информация о заявке</h3>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span>ID</span><strong id="details-id">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Тип</span><strong id="details-service-type">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Сумма</span><strong id="details-amount">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Дата подачи</span><strong id="details-date">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Статус</span
+                    ><strong id="details-status-text">—</strong>
+                  </div>
+                  <div class="info-item full">
+                    <span>Комментарий</span
+                    ><strong id="details-comment"
+                      >Заявка загружена из базы данных.</strong
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <article class="card info-card">
+                <h3>Информация о клиенте</h3>
+                <div class="info-grid">
+                  <div class="info-item">
+                    <span>Имя</span><strong id="details-client-name">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Тип</span><strong id="details-client-type">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Эл. почта</span
+                    ><strong id="details-client-email">—</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>ID клиента</span
+                    ><strong id="details-client-id">—</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="stack">
+              <article class="card info-card">
+                <h3>Статус заявки</h3>
+                <p class="muted">Текущий статус</p>
+                <p><span class="badge" id="details-status-badge">—</span></p>
+              </article>
+
+              <article class="card info-card">
+                <h3>Действия</h3>
+                <div class="stack">
+                  <button
+                    class="btn btn-success"
+                    type="button"
+                    id="approve-application-btn-side"
+                  >
+                    Одобрить
+                  </button>
+                  <button
+                    class="btn btn-danger"
+                    type="button"
+                    id="reject-application-btn-side"
+                  >
+                    Отклонить
+                  </button>
+                  <button class="btn btn-secondary" type="button">
+                    Редактировать
+                  </button>
+                </div>
+              </article>
+
+              <article class="card info-card">
+                <h3>Журнал активности</h3>
+                <ul class="activity-list" id="details-activity-list">
+                  <li class="activity-item">Загрузка данных заявки...</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
